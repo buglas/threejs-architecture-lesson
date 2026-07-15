@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>three.js webgl - geometry - triangle</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+		<link type="text/css" rel="stylesheet" href="main.css">
+	</head>
+	<body>
+		<script type="importmap">
+			{
+				"imports": {
+					"three": "../build/three.module.js",
+					"three/addons/": "./jsm/"
+				}
+			}
+		</script>
+
+		<script type="module">
+
+			import * as THREE from 'three';
+			let camera, scene, renderer;
+
+			init();
+
+			function init() {
+				camera = new THREE.PerspectiveCamera( 70, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera.position.z = 4;
+
+				scene = new THREE.Scene();
+
+				const geometry = new THREE.BufferGeometry();
+				const vertices = new Float32Array( [
+					- 1.0, - 1.0, 0.0,
+					1.0, - 1.0, 0.0,
+					0.0, 1.0, 0.0
+				] );
+				geometry.setAttribute( 'position', new THREE.BufferAttribute( vertices, 3 ) );
+
+				const material = new THREE.MeshMiniMaterial( { color: 0x00acec } );
+				const mesh = new THREE.Mesh( geometry, material );
+				scene.add( mesh );
+
+				// renderer = new THREE.WebGLRendererMini( { antialias: true } );
+				renderer = new THREE.WebGLRenderer( { antialias: true } );
+				renderer.setPixelRatio( window.devicePixelRatio );
+				renderer.setSize( window.innerWidth, window.innerHeight );
+				// renderer.setAnimationLoop( animate );
+				renderer.render( scene, camera );
+				document.body.appendChild( renderer.domElement );
+				console.log(THREE.SRGBColorSpace);
+				window.addEventListener( 'resize', onWindowResize );
+
+			}
+
+			function onWindowResize() {
+
+				camera.aspect = window.innerWidth / window.innerHeight;
+				camera.updateProjectionMatrix();
+
+				renderer.setSize( window.innerWidth, window.innerHeight );
+
+			}
+
+			function animate() {
+
+				renderer.render( scene, camera );
+
+			}
+
+		</script>
+
+	</body>
+</html>

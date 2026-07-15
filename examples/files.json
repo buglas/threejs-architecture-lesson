@@ -1,0 +1,10 @@
+{
+	"webgl": [
+    "webgl_hardware",
+		"webgl_geometry_cube",
+		"webgl_geometry_triangle",
+    "webgl_material_mini",
+    "webgl_renderer_mini02",
+    "webgl_renderer_mini03"
+	]
+}

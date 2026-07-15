@@ -1,0 +1,46 @@
+﻿# three.js - Cursor ignore
+# 控制 Cursor AI 可索引和访问的文件范围，减少无关内容干扰
+
+# --- 依赖 ---
+node_modules/
+
+# --- 构建产物（由 src/ 生成，阅读源码时无需索引）---
+build/
+*.min.js
+*.min.css
+
+# --- 生成的文档 ---
+docs/
+llms.txt
+
+# --- 测试产物与缓存 ---
+test/e2e/chromium/
+test/e2e/output-screenshots/
+test/treeshake/index.bundle.js
+test/treeshake/index.bundle.min.js
+test/treeshake/index.webgpu.bundle.js
+test/treeshake/index.webgpu.bundle.min.js
+test/treeshake/index.webgpu.nodes.bundle.js
+test/treeshake/index.webgpu.nodes.bundle.min.js
+test/unit/build/
+
+# --- 3D 模型与二进制资源（体积大，对源码理解帮助有限）---
+examples/models/
+manual/examples/resources/models/
+manual/examples/resources/images/
+manual/examples/resources/data/
+manual/examples/resources/luts/
+
+# --- IDE 与本地配置 ---
+.claude/
+.DS_Store
+.idea/
+.project
+.puppeteer_profile/
+.vs/
+.vscode/
+
+# --- 日志与锁文件 ---
+npm-debug.log
+*.log
+package-lock.json
